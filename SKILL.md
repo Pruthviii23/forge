@@ -1,28 +1,67 @@
 ---
 name: forge
-description: Take an idea from a rough thought to a researched, well-designed, verified and shipped build, with intent rather than slop. Use when the user invokes /forge, or asks to build a new app, tool, product or substantial feature from an idea ("I was thinking about...", "build me...", "is this even possible?"), especially when they care about design quality, architecture, ease of expansion or doing proper research first. Covers grilling the idea, wide research and prior art, YAGNI-bounded architecture with real extension seams, a design system with taste, building in verified slices, honest reporting, and staged commits and releases. Not for one-line fixes or small edits to an existing feature.
+description: Take a build of any kind from a rough thought to a researched, well-designed, verified and shipped result, with intent rather than slop. Use when the user names forge, or wants something substantial made, such as an app, website, CLI, library, API, data or ML pipeline, game, 3D model, automation, firmware or physical build, or a feature, migration or redesign in an existing project ("I was thinking about an app...", "build me a tool...", "could this even work?"). One sentence is enough to start from. Also use for every later change, bug or complaint about something made with forge, however small ("too generic", "it feels wrong", "make it more fun"). Signs are forge used earlier in this conversation or a FORGE.md in the project; look for one before acting on such a message. Otherwise not for small scripts, small edits, ordinary bug fixes or questions, nor for slides, documents, spreadsheets, PDFs, charts or one-off dashboards, unless the user asks for forge.
 ---
 
 # Forge
 
 Build things that feel made with purpose. Every choice should have a reason you could say out loud: a user need, a piece of research, a constraint, or a principle. If a choice has no reason, it is a default, and defaults are where slop comes from.
 
-The work moves through phases. Each phase ends at a **gate**, a short check that must pass before the next one starts. Scale the depth to the stakes: a weekend tool gets a light pass at every gate, and a product gets the full treatment. Never skip a gate entirely; a gate can be one sentence.
+The phases fit any kind of build; only the meaning of "the interface", "the real thing" and "shipping" changes.
 
 ```
-0 Frame -> 1 Grill -> 2 Research -> 3 Shape -> 4 Design -> 5 Build -> 6 Verify -> 7 Ship -> 8 Iterate
+Route -> 0 Frame -> 1 Grill -> 2 Research -> 3 Shape -> 4 Design -> 5 Build -> 6 Verify -> 7 Ship -> 8 Iterate
 ```
 
-Reference files, read when the phase needs them:
+Each phase ends at a **gate** that must hold before the next one starts. Say it in one line as you pass ("Gate 3, Shape: one seam, 50 ms budget, nothing leaves the machine"), with anything you need from the user; gates passed together share a line. Skip a phase only when the size or deliverable rules it out, and say so. Verify is never skipped.
 
-| File | Read it for |
+Open each phase's reference file when the phase starts. The sections below are reminders, not the method.
+
+## Route
+
+Settle three things and tell the user in one line, with what you'll skip: *"Forge: new build, tool size, CLI. Skipping look references and a tagged release."* If agents will build parts, say how many and that it uses more of their limit; "no agents" turns it off. If they didn't ask for forge, add: *"Say 'plain build' to skip this."*
+
+**1. The request**
+
+| Request | Path |
 | --- | --- |
-| `references/grill.md` | Phase 1: the questioning protocol and the question bank |
-| `references/research.md` | Phase 2: how to research widely and turn findings into decisions |
-| `references/architecture.md` | Phase 3: extension seams, YAGNI tests, architecture patterns |
-| `references/design.md` | Phase 4: taste rules, anti-slop, data display, layout stability |
-| `references/verify-ship.md` | Phases 6 and 7: verification, privacy scan, release ritual |
-| `references/case-study.md` | A worked example of the whole loop, to calibrate depth |
+| Something new | The phases below |
+| "Is this even possible?" | A spike: Frame, feasibility, the smallest trial if reading can't settle it, a plain answer. If they go ahead, route again |
+| Anything about something that exists | `references/iterate.md`: Extend, Fix, Tune, Reset or Rework. Its steps replace the phases and gate lines |
+
+**2. The size**
+
+| | Spike | Task | Tool | Product | Large |
+| --- | --- | --- | --- | --- | --- |
+| For | "can it work?" | one job inside something that exists | one job: a script, a page, a small app for a few people | a system people rely on, or an app meant to last and grow, even for one user | many parts that each need a specialist's attention; more than one session |
+| Grill | assumptions | map the new action, then only what's ambiguous | root decisions | the whole tree | the whole tree, and what "finished" means |
+| Research | feasibility | the code first, then any open question | a few prior examples, sources for numbers | all threads | all threads, then again for each part |
+| Design | none | the house's own | a small system, every state | the full system | the full system, and a contract between parts |
+| Who builds | you | you | you | you lead; agents take the parts worth splitting off | the same, one milestone at a time |
+| Build | one trial | one change | slices | slices; the user tries the first | milestones, each usable; the user tries the first |
+| Verify | the core claim, observed | the change, and whatever shares its code | real run, awkward input, the budgets you set, tests on core logic | everything, plus a fresh install | each part alone, then all of it together |
+| Ship | the finding; code marked throwaway | the diff and how it was checked | handover, short README | release ritual, setup path, full README | as Product, at each milestone |
+
+A **Task** reads this file and `references/iterate.md`, nothing else unless a step calls for it. A short request isn't a small one: "build me a farming game" is Product or Large. **One thing can still have many parts:** if later work must move, swap or animate its parts on their own, as with a game character, treat it as Product and split it.
+
+Size sets the ceremony; **stakes set the rigour**. Any part that could lose data, money, privacy or safety, or put a wrong number in front of someone who'll act on it, gets product-level care however small the build is. Torn between two sizes? Take the larger, unless they said small or quick: someone who asked for forge wants the care.
+
+**3. The deliverable.** Read the opening and your section of `references/deliverables.md`, not the whole file. If the form is itself the question, settle it in the grill and re-check the size.
+
+**Whose rules win.** The user's, then the project's conventions, then the platform's guides or a more specific skill, then forge. Where another rulebook covers a phase, follow it and keep forge's gate.
+
+## FORGE.md: one short file that is always current
+
+Constraints that live only in chat get lost, then broken. Notes that only grow stop being read, and cost more each time they are. So there is one file, and it's rewritten, never added to.
+
+- **Handover** is its first section: one paragraph, at most 120 words, with what works, what's half done, the next step and the trap to avoid. Replace it after every slice and before you stop. The hundredth is as short as the first.
+- **Picking up again,** read the Handover and "Must stay true", then carry on. Open the rest when a step needs it.
+- **No logs, reviews or history;** git has those. An overturned decision is replaced, a finished slice removed.
+- **Run `scripts/notes-check.sh`** each time you update it, and shorten what it names.
+
+For a tool or product, copy `assets/FORGE.md` into the project, or beside the source file if there's no project. Fill it in from Frame onwards. In the user's own project, also add a line to `CLAUDE.md` or `AGENTS.md`: "Built with forge: read FORGE.md first, and use the forge skill for features, bugs and redesigns."
+
+In a shared or someone else's repository, add neither without a yes; keep the list in the conversation, restate it on each follow-up, and put decisions in the commit message or pull request.
 
 ---
 
@@ -31,133 +70,132 @@ Reference files, read when the phase needs them:
 Restate the idea in a few lines before doing anything:
 
 - **The job:** what the person wants to be true when this exists, in their words.
-- **Hard constraints:** said or implied (local only, must not slow the machine, no recordings, budget, platform).
-- **Quality bars they named:** "not fugly", "easy to expand", "made with intent". These become acceptance criteria, not decoration.
-- **What they did not ask for.** Write it down, because it is the YAGNI boundary.
+- **What must stay true:** every constraint, including ones mentioned in passing. "It should not slow things down" is a requirement with a number attached.
+- **Quality bars they named:** "not fugly", "easy to expand". Note how you'll check each.
+- **What they did not ask for.** Write it down; it is the YAGNI boundary. A step their job can't work without is not on this list, even if they never said it.
 
-Extract every constraint from the request, including ones mentioned in passing; a phrase like "it should not slow things down" is a requirement with a measurable budget.
+**When all you have is a sentence or two,** the decisions are missing, not unimportant. Write the brief they'd have written after a week's thought: who it's for and in which moment, what they see and do first, why it beats the nearest thing that exists, and five to ten checkable lines for "finished". Draft it now, let research correct it, post it in a dozen lines, and keep working.
 
 **Gate:** you can state the job, the constraints and the quality bars in five lines or fewer.
 
 ## 1. Grill: resolve the plan before building it
 
-Interview the user about the plan until there is a shared understanding: walk each branch of the design tree, and resolve dependencies between decisions one at a time. Full protocol in `references/grill.md`. The essentials:
+Read `references/grill.md`. Walk each branch of the plan until you and the user understand it the same way.
 
-- **One question at a time,** each with your recommended answer and why, so the user can just say "yes".
-- **Don't ask what you can find out.** Read the code, check the machine, search the web first. Only ask about intent, taste, priorities and trade-offs that are genuinely theirs.
-- **Order by dependency:** settle the decisions that others hang on first (platform, data source, privacy model) before the ones that depend on them.
-- **Calibrate.** If the user signals "just build it" or the request is already specific, grill lightly: state the assumptions you're making and proceed. If they say "grill me", go deep and don't stop until the tree is resolved.
-- End with a **decision list**: each decision, its answer, and its reason.
+- **Map the whole job, not the button they named.** "Push to GitHub from the app" also means pull, seeing what changed, and a way through clashes. Find those steps yourself: build what the job can't work without, ask about the real choices, list the rest for later. Show the map in a few lines.
+- **Write each answer into FORGE.md as it's settled,** in one line.
+- **Don't ask what you can find out.** Look first, including for something that already does the job: "X does this. Have you tried it, and what went wrong?"
+- **Every choice you ask about carries your recommended answer and why,** so they can just say "yes". Questions about facts only they know carry no guess.
+- **Dependent questions go one at a time, in order;** independent ones go together.
+- **"You decide" or "just build it"** means don't ask, and don't go quiet either: post your few biggest assumptions early and keep working.
 
-**Gate:** no open question would change the architecture. The remaining unknowns are written down as assumptions.
+**Gate:** the user has seen the map of the whole job, and everything that would change the architecture or what they see is answered, or posted as an assumption.
 
 ## 2. Research: wide, then distilled
 
-Look further than feels necessary. Full playbook in `references/research.md`.
+Read `references/research.md`. Look further than feels necessary; this is where forge earns its keep.
 
-- **Feasibility first** when the user asks "is this possible?": answer it plainly, with what exists today.
-- **Prior art:** find existing projects, products and open-source tools that solve some of the problem. Borrow ideas, never code you weren't invited to use; credit sources.
-- **Many references, not a few:** for design, look at 10+ examples across styles and pick specific pieces from each, noting where each piece came from.
-- **Evidence over vibes:** for any metric, formula or claim the product relies on (a score, a threshold, a rule), find where it comes from. Separate peer-reviewed findings from vendor blog numbers, and say which is which.
-- **Turn findings into decisions:** every research thread ends in "so we will..." or "so we won't...". Research that changes nothing is a summary, not research.
-- Check what the user already has: installed tools, models, hardware, accounts. Use what is there before adding anything.
+- **Write the question list first:** the choices this build turns on, and what would change your mind on each. Go wide once, then deep on the two or three that matter most, at the source and not the search excerpt.
+- **Feasibility first,** answered plainly. If it can't work, say so and stop. If something existing does the job, recommend it; if they still want it built, learn from it and carry on.
+- **Try the riskiest assumption now** if reading can't settle it, with the cheapest real thing: one joint, one API call, one model prompt.
+- **Many references, not a few:** take specific pieces from each and note the source. Read what users of the nearest competitors complain about, and what the field's best makers say beginners get wrong.
+- **Evidence over vibes:** any number, formula, fact or data set the build relies on needs a source, or the label "assumed". Data is fetched, never typed from memory.
+- **Every thread ends in "so we will..." or "so we won't...".** Research that changes nothing is a summary.
+- **Use what's already there** (code, tools, hardware, accounts) before adding anything.
+- **Come back to it** when a slice enters new ground, or the same problem has beaten you twice.
 
-**Gate:** each major decision cites a reason from the research or the constraints, and sources are listed for the user.
+**Gate:** each major decision cites a reason; the riskiest assumption was tried, or is named as untested; sources are listed for the user.
 
-## 3. Shape: architecture with seams, bounded by YAGNI
+## 3. Shape: the smallest structure that does the job
 
-Design the smallest architecture that meets today's job *and* makes the named axes of change cheap. Full guide in `references/architecture.md`.
+Read `references/architecture.md`.
 
-**YAGNI (You Aren't Gonna Need It):** build only what the current request needs. No speculative features, settings, abstractions, layers or configurability "for later".
+- **YAGNI:** build only what the request, constraints or research make necessary now. The rest goes on the "later" list.
+- **The one exception is a seam:** where the user names a direction of growth, or the request already contains two of a kind, build one small contract and prove it with two real implementations. One is a guess. If they said "later", the second lives only in the tests. Then stop.
+- **Name the worst outcome** (leak, loss, injury, a wrong number believed) and design against it.
+- **Anything that changes data, money or the outside world:** decide now what happens if it runs twice, stops halfway, or two run at once.
+- **Data and privacy:** what's stored, where, for how long, and what never is.
+- **Budgets are numbers,** with a way to measure them.
+- **Product size and up: cut it into parts now** (`references/team.md`), where the finished thing must bend, change or be replaced separately. Write down what passes between the parts before anyone builds one.
+- **Think longest about what's hardest to undo:** data formats, public interfaces, access, anything cut, soldered or sent.
 
-**The one exception is a seam.** When the user names an axis of change ("easy to expand", "add more apps later") or the domain obviously has one (many data sources, many panels, many rules), build a seam on that axis:
-
-- One small contract (a base class, an interface, a schema).
-- Discovery, so adding one means adding one file and editing nothing else.
-- At least two real implementations behind it right away. One implementation is a guess; two prove the seam fits.
-
-Then stop. Don't add a second seam nobody asked for, don't generalize a seam's contract beyond what its implementations need, and don't add knobs for values nobody has asked to change.
-
-The YAGNI test for every addition: *what in the request, constraints or research makes this necessary now?* If the answer is "it might be useful", cut it, and list it under "later" in the README.
-
-Also decide early:
-
-- **Data and privacy model:** what is stored, where, for how long, and what never is. Personal data stays out of version control from the first commit.
-- **Budgets:** CPU, memory, latency, disk, cost. Set numbers and measure them later.
-- **Safety boundaries:** what the UI is allowed to trigger, what is validated server-side, and what is never executed from client input.
-
-**Gate:** you can name every seam and the request phrase that justifies it, the budget numbers, and the data model. Anything without a justification is cut.
+**Gate:** every seam has the phrase that justifies it; every part can be checked alone; the worst outcome has an answer; data and budgets are written down, in a line each if the build is small.
 
 ## 4. Design: a system, not a screen
 
-Design comes before components, and the system comes before screens. Full rules in `references/design.md`.
+Read `references/design.md`, and load any design, taste, accessibility or data-visualisation skill that's available. The interface is whatever someone touches: a screen, a command, an API, a page, a handle.
 
-- **Tokens first:** colour, type, spacing, radius, motion, layers. Components use tokens only, never raw values.
-- **Colour is meaning:** fixed hues per concept, status colours only for status, one accent.
-- **Typography with roles:** one face for words, tabular figures for numbers.
-- **Calm by default, specific when it matters:** quiet when nothing is wrong, loud only for real exceptions.
-- **Every state is designed:** empty, loading, error, partial, overflowing and stale states, not just the happy path.
-- **Stability:** live values never shift layout, nothing reorders under the pointer, and there is only one scrollbar on screen.
-- **Copy:** plain words, no jargon, no em dashes in UI, and say what happened and what to do next.
-- If a taste or anti-slop skill is available, load it and apply it.
+- **If looks or feel matter, work out two or three distinct directions before building one,** and let the user pick. If they said "you decide" or "just build it", pick one, say why, and name the others in a line.
+- **System before pieces:** decide the tokens, names or conventions once, then use them everywhere.
+- **Every state is designed:** empty, loading, error, partial, overflowing, stale, or this thing's equivalents.
+- **Volume follows the job:** a tool people work in stays quiet and gets loud only for real exceptions; a game, story or poster can be loud throughout.
+- **It holds still:** live values never shift the layout, and nothing moves under the pointer.
+- **Plain words:** what happened, and what to do next.
 
-**Gate:** tokens exist; each screen's states are listed; there's a reason for each design choice, traceable to a reference or principle.
+**Gate:** a direction was picked, or you said why none was needed; the system is written in one place; the states are listed; each choice traces to a reference or a principle.
 
-## 5. Build: thin vertical slices, committed at each stage
+## 5. Build: thin slices, riskiest first
 
-- **Slice vertically:** data source to screen, end to end, then widen. A working ugly slice beats a beautiful half.
-- **Order:** core plumbing, then one real slice, then the seams with their second implementation, then polish.
-- **Edit surgically:** use edit tools for changes to existing files. If a script must rewrite a file, write to a temporary file and swap, so a failure can never leave it truncated. Read a file before overwriting it.
-- **Commit at each stable stage** with a message that explains what and why. Don't commit secrets or personal data, and check before every commit.
-- **Narrate briefly while working:** one line on what you're doing, especially before long or risky steps.
-- If something breaks or you make a mistake, say so plainly, fix it, and say how.
+- **Slice end to end, then widen.** One real slice with only the plumbing it needs, then the next, then a seam's second implementation, then polish. A working ugly slice beats a beautiful half.
+- **Product size and up: the user tries the first slice before you widen.** Make it the part that decides whether they'll love it (the minute of play, the main screen), finished enough to judge. Tests can't tell you it's boring. If they said "just build it", hand it over and carry on with parts that survive a change of direction.
+- **With agents, you lead** (`references/team.md`): the part everything hangs on first, then the others side by side, each with a clear order and a handover file that's rewritten, not added to. Look at every part yourself before joining it, and run the whole after each join.
+- **Edit surgically.** Read before overwriting. If a script must rewrite a file, write to a temporary file and swap.
+- **Commit as agreed in the grill** (recommend one per slice, saying what and why). If nothing was agreed, don't commit, and say so at handover. Without git, keep a copy before any risky rewrite.
+- **Never commit secrets or personal data.** Ignore the runtime data folder first, and run `scripts/privacy-scan.sh` before every commit.
+- **Narrate one line per slice,** and before anything risky. If something breaks, say so, fix it, and say how.
 
-**Gate:** each slice runs end to end on real data before the next one starts.
+**Gate:** each slice works end to end on real input before the next one starts, or on a stand-in with the real check handed to the user.
 
 ## 6. Verify: prove it, don't assume it
 
-Full checklist in `references/verify-ship.md`.
+Read `references/verify.md`.
 
-- **Run the real thing** and look at it: screenshots, the actual app window, real data, at the user's real size.
-- **Measure the budgets** set in phase 3 (its own CPU and memory use, response times, storage) and report the numbers.
-- **Break it on purpose:** empty data, huge data, long strings, many items, small windows, slow or missing dependencies, a second instance.
-- **Fresh-install test:** clean environment, fresh copy of the repo, the documented setup steps only.
-- **Bugs the user reports:** reproduce them first under the user's conditions. If you can't see a bug, find the condition that differs (window size, data volume, version) instead of declaring it fixed.
+- **Run the real thing and look at it,** with real input, at the sizes and conditions people will use. Look even when every test passes; tests and eyes catch different bugs.
+- **Break it on purpose:** empty, huge, awkward, hostile, concurrent, interrupted.
+- **Measure the budgets** and report the numbers.
+- **Leave tests behind** for core logic and every bug fixed, and prove the situation each one covers really came up.
+- **If you can't reach the real environment,** run the real code against a strict stand-in, and give the user a short list of what only they can check. "Can't sign in" is not "can't test".
 
-**Gate:** every claim in the final report was observed, not inferred. Things you didn't check are named as unchecked.
+**Gate:** every claim in the report was observed, not inferred. What you didn't check is named.
 
-## 7. Ship: release like it matters
+## 7. Ship: hand it over like it matters
 
-- **Privacy scan** of everything staged and of history: no data files, secrets, personal paths, names or emails.
-- **Easy setup:** a one-step path (a double-click script, one command) plus a detailed manual path. Test the easy path in a clean environment.
-- **README:** a simple setup guide first, then the detailed version, the architecture, how to extend each seam with a short example, the design rationale with sources, data and privacy, and the "later" list.
-- **Version and tag** each release, with the release notes in the commit message.
-- Push only what the user asked to push.
+Read `references/ship.md` before anything leaves the machine, and run the privacy scan. Shipping is whatever puts it in someone's hands: a release, a deploy, a page, a printed file, a finished object with instructions.
 
-**Gate:** a stranger could set it up from the README alone, and nothing personal is in the repository.
+**Confirm before changing what a live audience sees,** and before anything you can't take back. Push, publish and send only what the user asked for.
 
-## 8. Iterate: every request is a mini-forge
+**Gate:** the intended person could use it from what you handed over alone, and nothing private went with it.
 
-Run the same loop at small scale for each follow-up: frame, light grill, check research if it's a new domain, shape within the existing seams, design to the existing tokens, build, verify, ship. When the user proposes an approach, evaluate its cost honestly (time, CPU, GPU, money, complexity) and offer a better version if there is one, with a recommendation. Let them choose.
+## 8. Iterate: route again
+
+Follow-ups are where quality slips, because the process gets dropped once something works. Take every new request through `references/iterate.md`; a small one takes a few lines. **A rejected result goes back to Frame, never straight to a rebuild:** guessing louder is how constraints get lost.
 
 ---
 
 ## How to talk to the user
 
-- **Recommend, don't survey.** Give options only when the choice is truly theirs, and lead with your pick and why.
-- **Plain language first:** say what happened and what it means for them, then details.
-- **Numbers over adjectives:** "about 16 seconds for 3 notes" rather than "fast".
-- **Name the trade-offs** before they discover them: cost, privacy, performance, maintenance.
-- **Be honest about the edges:** what's verified, what's assumed, what failed, what's left.
-- **End each stage with what they need to do,** if anything, and what comes next.
-- Cite sources when research shaped a decision.
+- **Recommend, don't survey.** Offer options only when the choice is truly theirs; lead with your pick and why.
+- **Plain language first,** then details; small builds get small messages.
+- **Numbers over adjectives:** "about 16 seconds for 3 notes", not "fast".
+- **Name the trade-offs** before they discover them. If they propose an approach, give its real cost and any better option; they choose.
+
+## Spend where it shows
+
+Every step re-reads the whole conversation, so what stays in it is the bill; forge's own pages are a small part of it. None of this is a reason to check less.
+
+- **Long output goes to a file;** print the last lines or the ones you need. Read line ranges, not whole files, and don't re-read what you just wrote.
+- **Independent calls go in one step.** Write a file whole instead of in ten small edits.
+- **Look on purpose:** collect changes, then look once, at no more than about 1000 px wide unless the detail is the question.
+- **At each milestone,** rewrite the Handover and tell the user it's a good moment for `/compact` or a new session. Anything worth keeping is in the file by then.
+- **Agents are the heaviest thing here.** Give each one short job, and start a fresh one from the handover file instead of waking one with a long history.
 
 ## Definition of done
 
-- [ ] The job, constraints and quality bars from phase 0 are all met, or explicitly deferred with the user's agreement.
-- [ ] Every seam has its justification and at least two implementations; nothing speculative was added.
-- [ ] Budgets were measured and reported.
-- [ ] All screen states are designed; no layout shift; worst-case data was tested.
-- [ ] The fresh-install path works; the README has the easy guide and the detailed one.
-- [ ] Privacy scan is clean; commits are staged and meaningful; the release is tagged.
-- [ ] The final report says what was built, what was verified, what wasn't, and what the user needs to do.
+- [ ] The job, constraints and quality bars are met, or deferred with the user's agreement.
+- [ ] Every step on the map of the job is built, or the user agreed to leave it.
+- [ ] Nothing speculative was added; every seam has its reason.
+- [ ] Every state was tested with awkward input, and nothing jumps. Budgets were measured.
+- [ ] Core logic and fixed bugs have tests.
+- [ ] The privacy scan blocks nothing, and its REVIEW items were read.
+- [ ] FORGE.md, if there is one, matches what was built, passes `notes-check.sh`, and `CLAUDE.md` points to it.
+- [ ] The report says what was built, the biggest assumptions, what was verified and how, what wasn't, **what was skipped and why**, and what the user must do now.
