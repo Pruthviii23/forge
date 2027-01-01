@@ -6,6 +6,8 @@
 
 Build what the current request needs. Before adding anything, ask: *what in the request, the constraints or the research makes this necessary now?*
 
+YAGNI cuts what nobody needs. It never cuts a step the job can't work without: a push with no pull is unfinished, not lean (`grill.md`, "map the whole job").
+
 Cut on sight:
 - settings for values nobody has asked to change
 - abstraction layers with one implementation and no named axis of change

@@ -81,6 +81,19 @@ Use these when nothing below fits, or to check that a section covers your case:
 - **Art and assets:** a palette with a source, shading and line rules, and a look-dev page showing each asset alone (front, side, each pose). Build the "frame this one" camera helper first. Then check sizes and contact points by measurement; floating feet look fine in screenshots.
 - **Hand over:** a build that starts in one step, with controls listed.
 
+## 3D character or model
+
+What it will be asked to do later decides how it's built now, so list that first: walk, fight, change clothes, show a face, carry things. Split it with `team.md`.
+
+- **Settle before modelling, and freeze:** the engine and its naming for humanoid bones (matching it lets other people's animations play on yours), scale, which way it faces, rest pose, triangle budget. Check these in the engine's own docs.
+- **Skeleton first.** A root bone on the ground, then hips, spine and limbs; mirrored names for left and right; twist bones where wrists and thighs turn. Note which way each joint turns and how far. Bones that deform the body stay apart from the controls that move them.
+- **Body next.** Edge loops around every joint that bends, more where it bends further. Few bones per vertex; many engines read four.
+- **Clothes as separate pieces,** never painted on. Tight ones follow the body's weights, with the skin beneath hidden. Loose ones (skirt, cape, hair) get cloth or spring bones, with simple shapes on the body to collide with.
+- **Code drives named joints,** each with its limits in one table, so a new move never touches the mesh.
+- **Real thing:** the exported file in the game engine, not the Blender viewport.
+- **Break it:** deep squat, high kick, arms overhead, full wrist twist, a sudden stop at a run. Look from front, side and back. Measure lost volume at the joints, cloth passing through skin, and feet sliding or floating.
+- **Done when** a walk and a punch it wasn't built for both play cleanly on it.
+
 ## Infrastructure, automation or CI
 
 - **Real thing:** the plan or diff first, then a run in a throwaway environment, then the real one with the user's go-ahead. For a safety net (backup, failover, alert), the real thing is the rescue: run it using only what would be left.

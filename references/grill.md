@@ -2,6 +2,38 @@
 
 The goal is a shared understanding of the plan, reached by walking the design tree branch by branch and resolving dependencies between decisions in order. Grilling is not a questionnaire: every question exists because its answer changes what gets built.
 
+## First, map the whole job
+
+People name the step they can picture. "Let me push my changes to GitHub from the app" names one button, but the job is keeping the app and GitHub in step. Build only the button and they're back for pull tomorrow and for clashes next week. Finding the rest is your work, not theirs.
+
+For every action in the request, now or in a later follow-up, write down what the person lives through from the moment before it to a month of using it. Six questions find what's missing:
+
+1. **Its other half?** Push and pull, add and remove, connect and disconnect, send and receive, import and export.
+2. **Before:** what should be checked or shown before it happens?
+3. **When reality disagrees:** someone else changed it too, half of it failed, access ran out, there's nothing to do, it's offline.
+4. **After:** how do they see what happened at a glance, and can they take it back?
+5. **The fiftieth time:** what gets tedious, piles up, needs sorting, or should happen by itself?
+6. **What comes next?** What they'll want to do with the result, which this must not block.
+
+Read the official docs of whatever the job touches (GitHub's, Blender's, the bank's). Their states and errors are the steps you'd otherwise miss.
+
+Then sort what you found:
+- **Needed:** the job breaks or misleads without it. Build it, and say so.
+- **Choice:** sensible people would differ. Ask, with your recommendation.
+- **Later:** useful, but the job works without it. One line on the list.
+
+For that push button:
+
+| | |
+| --- | --- |
+| Needed | Push, after showing what will go up and checking it for secrets. Pull, after a background scan: what changed, what's safe, what needs a look, what clashes, whether it still runs, in a report of a few lines. A way through a clash. Clear words when access ran out or there's nothing to do. Undo for a pull |
+| Ask | "When both sides changed the same lines, show both and let you pick (my pick), or always keep yours?" "Should it pull by itself, or tell you something's new and wait (my pick)?" |
+| Later | Several branches, pull requests, issues |
+
+Show them this map in a few lines, together with your questions: "This is the whole job as I see it. Strike what you don't want." No other message saves as many rounds.
+
+**If they come back for a missing piece, map the job again before adding it.** One miss means there are more.
+
 ## Protocol
 
 1. **Explore before asking.** If the codebase, the machine, the platform's docs or a quick search can answer it, find out yourself. If only the user can reach it, give them one read-only command to paste back. Looking first often reveals the real root question, which is rarely the obvious one. For tool size and up, also look for what already does the job, and open with it: "X does this. Have you tried it, and what went wrong?"
@@ -10,7 +42,9 @@ The goal is a shared understanding of the plan, reached by walking the design tr
 4. **Independent questions can go together,** up to about four, when no answer would change another question. Use the question tool if there is one, so each takes a click.
 5. **Restate each answer** in one line, as a decision, so misunderstandings surface immediately.
 6. **Stop when** no remaining question would change the architecture or what the user sees. Everything else becomes a written assumption.
-7. **Close with a decision list** in FORGE.md: decision, answer, reason, open assumptions. For a big build, add what it will take (slices, research, paid services), so the user can choose a smaller size now.
+7. **Write results down as they're settled,** one line each, in FORGE.md: the decision and why, or the step of the job it adds. Results only, never the discussion. A changed answer replaces its line.
+8. **Check each answer against what's written:** the code, the docs, earlier decisions. If they disagree, say so at once: "FORGE.md says nothing leaves this machine, and this sends data out. Which holds?" If a word could mean two things ("sync", "account", "level"), agree on one and note it under Words.
+9. **For a big build, close with what it will take** (parts, agents, research, paid services), so the user can choose a smaller size now.
 
 ## Calibrating depth
 
@@ -19,10 +53,11 @@ Size sets how much must be settled. The user's signal sets how much of it you as
 | Signal from the user | Depth |
 | --- | --- |
 | "grill me", "poke holes", "challenge this" | Deep: every branch, including edge cases and failure modes, until resolved. Every few turns, say roughly how many questions are left and offer to decide the rest |
+| "Think like a product manager", "a complete product" | Full map of every action, with the missing steps found by you. Ask only the real choices |
 | An idea phrased as a question ("is this possible?") | Assumptions only until feasibility is answered; the root decisions if they go ahead |
 | A detailed request with clear quality bars | Light: state your assumptions in a short list, ask only what's truly ambiguous, then proceed |
 | "Just build it", "you decide", "go ahead" | Minimal: post the 3 to 5 assumptions with the biggest consequences, then keep building without waiting. Ask only if something is blocking or can't be undone |
-| A follow-up on something already built | Only what's new; see `iterate.md` |
+| A follow-up on something already built | The map of the new action, and only what's new; see `iterate.md` |
 
 "You decide" hands you the choices, not the right to hide them. Ten decisions the user first sees in the final report are ten chances to have built the wrong thing.
 
@@ -80,4 +115,5 @@ Pick the questions whose answers would change the build. Skip the rest.
 ## Anti-patterns
 
 - Grilling past the point where answers change the build.
+- Building the one step they named and waiting to be told the rest.
 - Treating casual phrasing as optional ("not fugly" is a requirement).

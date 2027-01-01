@@ -1,6 +1,6 @@
 # Iterate: everything after the first version
 
-Read FORGE.md first. If there isn't one, rebuild the "must stay true" list from the conversation, the code and the README before touching anything. (An ordinary fix doesn't need a new FORGE.md; keep the list in the conversation.) Then pick a path.
+Read the Handover and "Must stay true" in FORGE.md first, and the rest when a step needs it. If there isn't one, rebuild the "must stay true" list from the conversation, the code and the README before touching anything. (An ordinary fix doesn't need a new FORGE.md; keep the list in the conversation.) Then pick a path.
 
 | They say | Path |
 | --- | --- |
@@ -10,17 +10,19 @@ Read FORGE.md first. If there isn't one, rebuild the "must stay true" list from 
 | "Too generic", "not what I meant", "make it more fun", "redesign it" | Reset |
 | "Clean this up", "upgrade it", "move us to...", "make this fit for the team" | Rework |
 
+**One task in a project forge didn't build** takes the same paths. Spend the first minutes on how the project does things: its instructions file, its tests and how they're run, and the last change most like yours. Then touch as little as the job needs.
+
 Your steps here replace the numbered phases and their gate lines. Say the route in a line, open another reference only when a step calls for it, and match the ceremony to the size of the change and the rigour to the project's stakes.
 
 One message can hold several. Answer every part in your first reply, even parts you'll do later. A serious live bug goes first; then the look, if it's being changed; then the bugs that survive that; then additions.
 
-Update FORGE.md at the end of each.
+At the end of each, rewrite the Handover and any line that's no longer true; don't add a record of what you did. If `scripts/notes-check.sh` says the file is too long, shorten it. The first time you cut down a file that isn't in git, save the old one as `FORGE-archive.md`, and don't read it unless asked.
 
 ## Extend: a small loop inside the existing shape
 
 1. **Frame in a line:** what's added, and what must not change.
 2. **Learn the house style.** In a codebase you didn't write, read how it names, tests, structures and styles things, and do the same. Reuse its components and tokens. Don't bring a new framework, seam or pattern into someone else's architecture without asking.
-3. **Grill only what's new.** Often that's nothing; state the assumption instead.
+3. **Map the whole job of the new action** (`grill.md`, first section). "Add a push button" is rarely only a button. Build what it can't work without, ask about the real choices, and skip what's already settled. If they're asking for a piece you missed last time, map the job again: there will be more.
 4. **Research and design take one line each,** unless the request enters a new domain: a new look, tone, audience or platform, or outside rules such as tax, law or safety. (A dark theme from existing tokens isn't new.)
 5. **Shape within the existing seams.** If it doesn't fit one, say so before bending it. "Probably later" isn't a request to build: choose a data shape that won't block it (a list of payments, not one gift-card field), prove that with a stand-in in a test, and put the rest on the "later" list.
 6. **Build, verify and ship it.** If you touched shared code, compare the key numbers of everything else that uses it (`verify.md`).
